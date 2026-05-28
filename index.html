@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositorio Institucional San José</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --secondary: #40916c;
+            --accent: #52b788;
+            --bg-light: #f8f9fa;
+            --text-dark: #212529;
+            --text-muted: #6c757d;
+            --white: #ffffff;
+            --border: #dee2e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--secondary);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Views */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard View */
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar Filters */
+        .sidebar {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.4rem;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        /* Search Bar */
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.2);
+        }
+
+        /* Resource Grid */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .card-icon {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 4rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-tag {
+            background: var(--bg-light);
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            align-self: flex-start;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .btn-view {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-light);
+            color: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+        }
+
+        .btn-view:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* Detail View */
+        .detail-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .detail-header {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-icon {
+            width: 120px;
+            height: 120px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .detail-info h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .metadata-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .meta-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .meta-value {
+            font-size: 1rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .btn-download {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 2rem;
+            transition: background 0.3s;
+        }
+
+        .btn-download:hover {
+            background: var(--secondary);
+        }
+
+        .btn-back {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-back:hover {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+            .detail-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="brand" onclick="switchView('repositorio')">
+                <i class="fas fa-leaf"></i>
+                <span>EducaAgro San José</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a class="nav-link active" onclick="switchView('repositorio')">Repositorio</a></li>
+                <li><a class="nav-link" onclick="switchView('subir')">Subir Material</a></li>
+                <li><a class="nav-link" onclick="switchView('acerca')">Acerca de</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        
+        <!-- View: Repositorio (Dashboard) -->
+        <section id="view-repositorio" class="view-section active">
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Buscar manuales, guías, videos..." onkeyup="filterResources()">
+            </div>
+            
+            <div class="dashboard-layout">
+                <aside class="sidebar">
+                    <div class="filter-group">
+                        <h3 class="filter-title">Categorías</h3>
+                        <label class="filter-option"><input type="checkbox" class="category-filter" value="agricola" checked> Producción Agrícola</label>
+                        <label class="filter-option"><input type="checkbox" class="category-filter" value="pecuaria" checked> Producción Pecuaria</label>
+                        <label class="filter-option"><input type="checkbox" class="category-filter" value="ambiental" checked> Gestión Ambiental</label>
+                    </div>
+                    <div class="filter-group">
+                        <h3 class="filter-title">Formato</h3>
+                        <label class="filter-option"><input type="checkbox" checked> Documento (PDF)</label>
+                        <label class="filter-option"><input type="checkbox" checked> Video (MP4)</label>
+                        <label class="filter-option"><input type="checkbox" checked> Interactivo</label>
+                    </div>
+                </aside>
+
+                <div class="resource-grid" id="resourceGrid">
+                    <!-- Resource 1 -->
+                    <article class="resource-card" data-category="agricola" data-title="manual de riego por goteo optimizacion hidrica">
+                        <div class="card-icon"><i class="fas fa-tint"></i></div>
+                        <div class="card-content">
+                            <span class="card-tag">Agrícola | PDF</span>
+                            <h3 class="card-title">Manual de Riego por Goteo</h3>
+                            <p class="card-desc">Instructivo detallado para la optimización hídrica en cultivos locales y prevención de sequías en zonas áridas.</p>
+                            <div class="card-meta">
+                                <span><i class="fas fa-calendar"></i> May 2026</span>
+                                <span><i class="fas fa-download"></i> 342</span>
+                            </div>
+                            <button class="btn-view" onclick="openDetail('riego')">Ver Detalles</button>
+                        </div>
+                    </article>
+
+                    <!-- Resource 2 -->
+                    <article class="resource-card" data-category="pecuaria" data-title="cuidados preventivos en ganado porcino salud animal">
+                        <div class="card-icon"><i class="fas fa-piggy-bank"></i></div>
+                        <div class="card-content">
+                            <span class="card-tag">Pecuaria | Video</span>
+                            <h3 class="card-title">Cuidados en Ganado Porcino</h3>
+                            <p class="card-desc">Material audiovisual sobre la prevención de patologías infectocontagiosas en ganado menor.</p>
+                            <div class="card-meta">
+                                <span><i class="fas fa-calendar"></i> Abr 2026</span>
+                                <span><i class="fas fa-download"></i> 156</span>
+                            </div>
+                            <button class="btn-view" onclick="openDetail('porcino')">Ver Detalles</button>
+                        </div>
+                    </article>
+                    
+                    <!-- Resource 3 -->
+                    <article class="resource-card" data-category="ambiental" data-title="compostaje organico escolar residuos solidos">
+                        <div class="card-icon"><i class="fas fa-recycle"></i></div>
+                        <div class="card-content">
+                            <span class="card-tag">Ambiental | Guía</span>
+                            <h3 class="card-title">Compostaje Orgánico Escolar</h3>
+                            <p class="card-desc">Protocolo para el tratamiento de residuos sólidos orgánicos y su aprovechamiento como abono natural.</p>
+                            <div class="card-meta">
+                                <span><i class="fas fa-calendar"></i> Ene 2026</span>
+                                <span><i class="fas fa-download"></i> 890</span>
+                            </div>
+                            <button class="btn-view" onclick="openDetail('compostaje')">Ver Detalles</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Detalle del Recurso -->
+        <section id="view-detalle" class="view-section">
+            <button class="btn-back" onclick="switchView('repositorio')"><i class="fas fa-arrow-left"></i> Volver al Repositorio</button>
+            <div class="detail-card">
+                <div class="detail-header">
+                    <div class="detail-icon"><i class="fas fa-tint"></i></div>
+                    <div class="detail-info">
+                        <h2 id="detail-title">Manual de Riego por Goteo</h2>
+                        <p id="detail-desc" style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">Instructivo detallado para la optimización hídrica en cultivos locales y prevención de sequías en zonas áridas, aplicando técnicas sustentables.</p>
+                        
+                        <div class="metadata-grid">
+                            <div class="meta-item">
+                                <span class="meta-label">Autores</span>
+                                <span class="meta-value">Ketty Yadira Martínez, Yolanda Sánchez Mora</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Tutor</span>
+                                <span class="meta-value">Camilo Brito</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Fecha de Publicación</span>
+                                <span class="meta-value">28 de mayo de 2026</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Licencia</span>
+                                <span class="meta-value">Creative Commons BY-NC-SA 4.0</span>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-download" onclick="alert('Descarga simulada iniciada correctamente.')">
+                            <i class="fas fa-cloud-download-alt"></i> Descargar Documento (2.4 MB)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View: Subir Material -->
+        <section id="view-subir" class="view-section">
+            <div class="detail-card" style="max-width: 600px; margin: 0 auto;">
+                <h2 style="color: var(--primary); margin-bottom: 1.5rem;"><i class="fas fa-cloud-upload-alt"></i> Cargar Nuevo Recurso</h2>
+                <p style="margin-bottom: 2rem; color: var(--text-muted);">Módulo de carga de documentos. Ingrese los metadatos Dublin Core para catalogar el recurso.</p>
+                <form onsubmit="event.preventDefault(); alert('Recurso enviado a revisión por el administrador.'); switchView('repositorio');">
+                    <div style="margin-bottom: 1.2rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Título del Recurso</label>
+                        <input type="text" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 1.2rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Área Temática</label>
+                        <select style="width: 100%; padding: 0.8rem; border: 1px solid var(--border); border-radius: 4px;">
+                            <option>Producción Agrícola</option>
+                            <option>Producción Pecuaria</option>
+                            <option>Gestión Ambiental</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Archivo Adjunto</label>
+                        <input type="file" required style="width: 100%; padding: 0.8rem; border: 1px dashed var(--primary); border-radius: 4px; background: var(--bg-light);">
+                    </div>
+                    <button type="submit" class="btn-download" style="width: 100%; justify-content: center; margin-top: 0;">Subir Recurso</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h3>Colegio Técnico Agropecuario San José</h3>
+        <p>Municipio de Ocamonte | Repositorio Institucional de Recursos Digitales Educativos</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: #aaa;">Desarrollado según metodologías de diseño funcional e ingeniería de software (2026).</p>
+    </footer>
+
+    <!-- JavaScript for Functionality -->
+    <script>
+        // Navigation Logic
+        function switchView(viewId) {
+            // Hide all views
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            // Remove active class from nav links
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+            
+            // Show target view
+            document.getElementById('view-' + (viewId === 'acerca' ? 'repositorio' : viewId)).classList.add('active');
+            
+            // Update nav active state (basic matching)
+            event.currentTarget.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Detail View Logic
+        function openDetail(resourceKey) {
+            switchView('detalle');
+            // In a real app, we would populate the detail view based on the resourceKey.
+            // Here it demonstrates functional routing.
+        }
+
+        // Search Logic
+        function filterResources() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.resource-card');
+            
+            cards.forEach(card => {
+                const titleStr = card.getAttribute('data-title');
+                if(titleStr.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
